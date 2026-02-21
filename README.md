@@ -1,66 +1,105 @@
-# Medical Image Classification 
+# 🧠 Medical Image Classification – Pneumonia Detection (CNN)
 
-## Project Title
+## 📌 Project Overview
 
-**Pneumonia Detection from Chest X-ray using Deep Learning (CNN)**
+This project is a Deep Learning based medical diagnosis system that detects **Pneumonia from Chest X-ray images** using a Convolutional Neural Network (CNN).
 
-This project is a Deep Learning based web application that detects Pneumonia from chest X-ray images.
-Users can upload an X-ray image through a web interface and the system predicts whether lungs are **NORMAL** or **PNEUMONIA INFECTED**.
+The application allows users (or doctors) to upload an X-ray image through a web interface, and the trained model predicts whether the lungs are **NORMAL** or **PNEUMONIA INFECTED**.
+
+This project follows a complete **Data Science pipeline**:
+EDA → Data Preprocessing → Model Training → Evaluation → Deployment (Flask Web App)
 
 ---
 
-## Folder Structure
+## 🎯 Problem Statement
+
+Manual examination of chest X-rays is time-consuming and depends heavily on radiologist expertise.
+The goal of this project is to build an AI-based system that assists in **early detection of Pneumonia** using medical images.
+
+---
+
+## 🧪 Exploratory Data Analysis (EDA)
+
+Before training the model, exploratory data analysis was performed using a Jupyter Notebook.
+
+EDA tasks performed:
+
+* Checked class distribution (Normal vs Pneumonia)
+* Visual inspection of sample X-ray images
+* Image dimension analysis
+* Pixel intensity distribution analysis
+* Detection of corrupted/unreadable images
+
+EDA Notebook:
+
+```
+notebooks/eda.ipynb
+```
+
+This step ensured dataset quality and helped decide preprocessing and normalization strategy.
+
+---
+
+## 🗂️ Updated Folder Structure
 
 ```
 Medical_Image_Classification
 │
-├── dataset/                # Chest X-ray dataset
-├── models/                 # Saved trained model (.h5)
+├── dataset/
+│     └── chest_xray/
+│           ├── train/
+│           ├── test/
+│           └── val/
+│
+├── notebooks/
+│     └── eda.ipynb              # Exploratory Data Analysis
+│
+├── models/
+│     └── pneumonia_model.h5     # Trained CNN model
+│
 ├── static/
-│     └── uploads/          # Uploaded images stored here
+│     └── uploads/               # Uploaded images
+│
 ├── templates/
-│     ├── index.html        # Upload page
-│     └── result.html       # Prediction result page
+│     ├── index.html             # Upload page
+│     └── result.html            # Prediction page
+│
 ├── src/
-│     ├── train.py          # Model training script
-│     └── predict.py        # Terminal prediction script
-├── app.py                  # Flask web application
+│     ├── train.py               # Model training
+│     └── predict.py             # Terminal prediction
+│
+├── app.py                       # Flask web application
+├── requirements.txt             # Dependencies
 └── README.md
 ```
 
 ---
 
-## System Requirements
+## ⚙️ System Requirements
 
-* Python 3.10 or 3.11 (Recommended)
-* RAM: Minimum 8 GB
+* Python 3.10 (Recommended)
+* RAM: 8 GB minimum
 * OS: Windows / Linux / Mac
-* Internet (only for dataset download)
 
 ---
 
-## Required Libraries
+## 📦 Required Libraries
 
-Install all dependencies before running the project.
+Install dependencies:
 
 ```
-pip install tensorflow
-pip install flask
-pip install numpy
-pip install matplotlib
-pip install pillow
-pip install scikit-learn
+pip install -r requirements.txt
 ```
+
+(Or manually install: tensorflow, flask, numpy, matplotlib, pillow, opencv-python, scikit-learn)
 
 ---
 
-## Dataset Setup
+## 📊 Dataset
 
-Download dataset from Kaggle:
+Dataset used: **Chest X-Ray Pneumonia Dataset (Kaggle)**
 
-Chest X-Ray Pneumonia Dataset
-
-After downloading, extract and place it inside the `dataset` folder:
+After download, place dataset as:
 
 ```
 dataset/chest_xray/
@@ -71,37 +110,29 @@ dataset/chest_xray/
 
 ---
 
-## Step 1 – Train the Model
-
-Go to src directory:
+## 🚀 Step 1 – Train the CNN Model
 
 ```
 cd src
 python train.py
 ```
 
-Training will take 15–40 minutes depending on system performance.
-
-After successful training:
+After training completes, the model will be saved:
 
 ```
 models/pneumonia_model.h5
 ```
 
-will be created automatically.
-
 ---
 
-## Step 2 – Test Prediction (Terminal)
-
-You can test prediction without the website.
+## 🔍 Step 2 – Test Prediction via Terminal
 
 ```
 cd src
 python predict.py
 ```
 
-Enter image path example:
+Example input:
 
 ```
 ../dataset/chest_xray/test/NORMAL/NORMAL2-IM-1427-0001.jpeg
@@ -115,79 +146,56 @@ Prediction: NORMAL
 
 ---
 
-## Step 3 – Run Web Application
+## 🌐 Step 3 – Run Web Application
 
-Go to main directory:
+From project root directory:
 
 ```
-cd ..
 python app.py
 ```
 
-Open browser:
+Open in browser:
 
 ```
 http://127.0.0.1:5000
 ```
 
----
-
-## How to Use the Website
-
-1. Open the webpage
-2. Click **Choose File**
-3. Upload a chest X-ray image
-4. Click **Predict**
-5. View result (Normal / Pneumonia)
+Upload an X-ray → Click Predict → View Result.
 
 ---
 
-## Model Details
+## 🧠 Model Details
 
-* Algorithm: Convolutional Neural Network (CNN)
-* Image Size: 150 × 150
+* Model Type: Convolutional Neural Network (CNN)
+* Image Size: 150×150
 * Activation Function: ReLU
-* Output Activation: Sigmoid
+* Output Layer: Sigmoid
 * Loss Function: Binary Crossentropy
 * Optimizer: Adam
 
 ---
 
-## Troubleshooting
+## 🔄 Workflow
 
-### Model file not found
-
-Make sure:
-
-```
-models/pneumonia_model.h5
-```
-
-exists.
-
-### TensorFlow error
-
-Use Python 3.10 (TensorFlow may not work with latest Python versions).
-
-### Website not opening
-
-Ensure Flask server is running and open:
-
-```
-http://127.0.0.1:5000
-```
+1. Data Collection (Medical X-ray images)
+2. Exploratory Data Analysis (Notebook)
+3. Image Preprocessing & Normalization
+4. CNN Model Training
+5. Model Evaluation
+6. Prediction System
+7. Flask Web Deployment
 
 ---
 
-## Future Scope
+## 📈 Future Improvements
 
-* Detect multiple lung diseases
-* Cloud deployment
-* Mobile application
-* Real hospital integration
+* Multi-disease detection (COVID-19, Tuberculosis)
+* Model performance optimization
+* Cloud deployment (AWS/Render)
+* Mobile application integration
 
 ---
 
-## Author
+## 👤 Author
 
-Manasvi Bauskar
+**Manasvi Bauskar**
